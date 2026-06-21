@@ -1,0 +1,38 @@
+services:
+  config1:
+    image: mongo:7
+    command: mongod --configsvr --replSet configRepl --port 27001 --bind_ip_all
+    volumes:
+      - config1_data:/data/db
+      - ./init:/init
+
+  shard1:
+    image: mongo:7
+    command: mongod --shardsvr --replSet shard1 --port 27017 --bind_ip_all
+    volumes:
+      - shard1_data:/data/db
+      - ./init:/init
+
+  shard2:
+    image: mongo:7
+    command: mongod --shardsvr --replSet shard2 --port 27018 --bind_ip_all
+    volumes:
+      - shard2_data:/data/db
+      - ./init:/init
+
+  mongos:
+    image: mongo:7
+    depends_on:
+      - config1
+      - shard1
+      - shard2
+    command: mongos --configdb configRepl/config1:27001 --port 27020 --bind_ip_all
+    ports:
+      - "27020:27020"
+    volumes:
+      - ./init:/init
+
+volumes:
+  config1_data:
+  shard1_data:
+  shard2_data:

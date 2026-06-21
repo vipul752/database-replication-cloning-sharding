@@ -1,0 +1,12 @@
+{
+  "name": "mongo-cloning",
+  "version": "1.0.0",
+  "main": "clone-database.js",
+  "scripts": {
+    "start": "node clone-database.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "mongodb": "^6.17.0"
+  }
+}
